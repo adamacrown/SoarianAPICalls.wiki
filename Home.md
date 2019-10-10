@@ -31,9 +31,11 @@ This demonstration will take you through the steps for a consumer workflow to:
 
 # Get Authorization Code
 
+1. Fill out the applicable fields that you plan to test - here's a well-built example:
+
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%2010.11.25%20AM.png)
 
-1. Fill out the applicable fields that you plan to test, including:
+Here are the fields we used to build out this example - sub in what you need as needed for your test case.
 
 * **Auth Server URI**: https://authorization.sandboxcerner.com/tenants/{{tenantId}}/protocols/oauth2/profiles/smart-v1/personas/patient/authorize
 * **Client ID**: {{clientId}}
@@ -48,9 +50,17 @@ This demonstration will take you through the steps for a consumer workflow to:
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%2010.10.17%20AM.png)
 
 3. Add your credentials - your username and password, and complete the login process. 
+4. You'll be redirected to the Right of Access Authorization Page, for which you'll authorize the application to access data on behalf of the consumer. 
+5. Choose your consumer - in our case, Wilma Smart - then authorize the the application. 
 
 # Postman
 
+## Prerequisite 
+
+Create an environment template for your variables
+
+![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%2010.21.21%20AM.png)
+![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%2010.22.04%20AM.png)
 
 # References
 [0] https://www.getpostman.com/
