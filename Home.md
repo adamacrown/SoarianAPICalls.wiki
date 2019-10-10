@@ -12,6 +12,7 @@ This demonstration will take you through the steps for a consumer workflow to:
 2. Ascertain your FHIR endpoint GUID from your Cerner contact - we'll refer to this as parameter {{tenantId}}; the GUID is an alphanumeric string that will look something like this: **0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** 
 3. Determine the client ID you'll be testing with, which can be gathered from your Cerner contact; we'll refer to this parameter as {{clientId}}, the GUID is an alphanumeric string that will look something like this: **689d8ca4-ddc3-4f1a-a1fd-b0bc956daed2**
 3. Construct your Sandbox FHIR API Base URL, including your {{tenantId}} from the previous step, starting from this template: **https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}**, with the end result looking like: **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca**
+4. Gather your patient portal consumer user credentials
 
 # Discover Authorization URLs
 
@@ -30,6 +31,8 @@ This demonstration will take you through the steps for a consumer workflow to:
 
 # Get Authorization Code
 
+![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%2010.11.25%20AM.png)
+
 1. Fill out the applicable fields that you plan to test, including:
 
 * **Auth Server URI**: https://authorization.sandboxcerner.com/tenants/{{tenantId}}/protocols/oauth2/profiles/smart-v1/personas/patient/authorize
@@ -39,6 +42,12 @@ This demonstration will take you through the steps for a consumer workflow to:
 * **Scope(s)**: patient/Patient.read patient/Condition.read patient/AllergyIntolerance.read patient/MedicationStatement.read patient/Immunization.read patient/DiagnosticReport.read patient/Observation.read patient/Procedure.read patient/Device.read patient/CarePlan.read patient/DocumentReference.read
 * **Aud (Audience)**: https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}
 * **State**: random, can be any string you create (e.g. abc123)
+
+2. Click the **Get Authorization Code** button, launching authorization grant workflow; you'll find your user agent (your internet browser) is redirecting you now to authenticate as a consumer in the identity provider configured for that endpoint.
+
+![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%2010.10.17%20AM.png)
+
+3. Add your credentials - your username and password, and complete the login process. 
 
 # Postman
 
