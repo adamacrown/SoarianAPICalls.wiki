@@ -10,22 +10,35 @@ This demonstration will take you through the steps for a consumer workflow to:
 
 1. Download Postman locally to your machine via the link below [0]
 2. Ascertain your FHIR endpoint GUID from your Cerner contact - we'll refer to this as parameter {{tenantId}}; the GUID is an alphanumeric string that will look something like this: **0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** 
+3. Determine the client ID you'll be testing with, which can be gathered from your Cerner contact; we'll refer to this parameter as {{clientId}}, the GUID is an alphanumeric string that will look something like this: **689d8ca4-ddc3-4f1a-a1fd-b0bc956daed2**
 3. Construct your Sandbox FHIR API Base URL, including your {{tenantId}} from the previous step, starting from this template: **https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}**, with the end result looking like: **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca**
 
-# Launch the Authorization (AuthZ) Demo Application
+# Discover Authorization URLs
 
 1. Navigate in your browser to: https://authz-demo.sandboxcerner.com/client/demo
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%209.27.52%20AM.png)
 
 2. Add your FHIR Base URL - our example being **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** - to the first box.
- 
+
+![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%209.54.57%20AM.png)
+
 3. Click Discover Authorization URLs button.
 4. A few fields will autopopulate in the AuthZ Demo App, including Auth Server URI and the Token URI 
 
-# AuthZ Demo Application - Authorization
+![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%209.51.25%20AM.png)
 
-1. 
+# Get Authorization Code
+
+1. Fill out the applicable fields that you plan to test, including:
+
+* **Auth Server URI**: https://authorization.sandboxcerner.com/tenants/{{tenantId}}/protocols/oauth2/profiles/smart-v1/personas/patient/authorize
+* **Client ID**: {{clientId}}
+* **Response Type**: code
+* **Presentation**: Tab
+* **Scope(s)**: patient/Patient.read patient/Condition.read patient/AllergyIntolerance.read patient/MedicationStatement.read patient/Immunization.read patient/DiagnosticReport.read patient/Observation.read patient/Procedure.read patient/Device.read patient/CarePlan.read patient/DocumentReference.read
+* **Aud (Audience)**: https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}
+* **State**: random, can be any string you create (e.g. abc123)
 
 # Postman
 
