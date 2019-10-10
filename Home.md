@@ -14,7 +14,7 @@ This demonstration will take you through the steps for a consumer workflow to:
 3. Construct your Sandbox FHIR API Base URL, including your {{tenantId}} from the previous step, starting from this template: **https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}**, with the end result looking like: **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca**
 4. Gather your patient portal consumer user credentials
 
-# Discover Authorization URLs
+# 1. Discover Authorization URLs
 
 1. Navigate in your browser to: https://authz-demo.sandboxcerner.com/client/demo
 
