@@ -97,9 +97,9 @@ This token will be used in Postman to call each respective consumer API, to retr
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-11%20at%201.56.32%20PM.png)
 
-In this example, {{personId}} is 4342008 - this will be different based on the EMR system you're testing with. If you're testing with Soarian, you might expect to see the following format
+In this example, **{{personId}}** is **4342008** - this will be different based on the EMR system you're testing with. If you're testing with Soarian, you might expect to see the following format
 
-OID|#|PersonID, or 1.3.6.1.4.1.37998.99.1.1.3.2.1|0|123456
+* OID|#|PersonID, or 1.3.6.1.4.1.37998.99.1.1.3.2.1|0|123456
 
 # References
 [0] https://www.getpostman.com/
