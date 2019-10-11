@@ -1,18 +1,23 @@
-# Tell me more about this process
-This demonstration will take you through the steps for a consumer workflow to: 
+# Tell me more about the consumer authentication process
+This demonstration will take you through the steps for a consumer accessing the Soarian API to: 
 
 1. Kick-off the Authorization Grant process [1]
 2. Authenticate the consumer via the Identity Provider (IdP)
 3. Authorize an application and receive an Authorization Bearer Token
-4. Test each API via Postman 
+4. Test each Soarian FHIR API via Postman 
 
 # Prerequisites: 
 
 1. Download Postman locally to your machine via the link below [0]
-2. Ascertain your FHIR endpoint GUID from your Cerner contact - we'll refer to this as parameter {{tenantId}}; the GUID is an alphanumeric string that will look something like this: **0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** 
-3. Determine the client ID you'll be testing with, which can be gathered from your Cerner contact; we'll refer to this parameter as {{clientId}}, the GUID is an alphanumeric string that will look something like this: **689d8ca4-ddc3-4f1a-a1fd-b0bc956daed2**
-3. Construct your Sandbox FHIR API Base URL, including your {{tenantId}} from the previous step, starting from this template: **https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}**, with the end result looking like: **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca**
-4. Gather your patient portal consumer user credentials
+2. Ascertain your FHIR endpoint GUID from your Cerner contact - we'll refer to this GUID as parameter **{{tenantId}}**
+* **{{tenantId}}** is an alphanumeric string that will look something like this: **0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** 
+
+3. Determine the client ID you'll be testing with, which can be gathered from your Cerner contact; we'll refer to this parameter as **{{clientId}}**
+* **{{clientId}}** is a registered and known identifier with the Cerner Authorization Server, which will all the application complete authentication and authorization process
+* The alphanumeric string that will look something like this: **689d8ca4-ddc3-4f1a-a1fd-b0bc956daed2**
+3. Construct your Sandbox FHIR API Base URL, including your **{{tenantId}}** from the previous step, starting from this template to form the **{{baseUrl}}**: **https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}**
+* The **{{baseUrl}}** will look like: **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca**
+4. Gather your patient portal consumer user credentials (username, password)
 
 # 1. Discover Authorization URLs
 
@@ -20,11 +25,11 @@ This demonstration will take you through the steps for a consumer workflow to:
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%209.27.52%20AM.png)
 
-2. Add your FHIR Base URL - our example being **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** - to the first box.
+2. Add your FHIR **{{baseUrl}}** - our example being **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** - to the first box.
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%209.54.57%20AM.png)
 
-3. Click Discover Authorization URLs button.
+3. Click **Discover Authorization URLs** button.
 4. A few fields will autopopulate in the AuthZ Demo App, including Auth Server URI and the Token URI 
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-10%20at%209.51.25%20AM.png)
