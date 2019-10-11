@@ -13,7 +13,7 @@ This demonstration will take you through the steps for a consumer accessing the 
 * **{{tenantId}}** is an alphanumeric string that will look something like this: **0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca** 
 
 3. Determine the client ID you'll be testing with, which can be gathered from your Cerner contact; we'll refer to this parameter as **{{clientId}}**
-* **{{clientId}}** is a registered and known identifier with the Cerner Authorization Server, which will all the application complete authentication and authorization process
+* **{{clientId}}** is a registered and known identifier with the Cerner Authorization Server, which will allow the application complete authentication and authorization process
 * The alphanumeric string that will look something like this: **689d8ca4-ddc3-4f1a-a1fd-b0bc956daed2**
 3. Construct your Sandbox FHIR API Base URL, including your **{{tenantId}}** from the previous step, starting from this template to form the **{{baseUrl}}**: **https://fhir-myrecord.sandboxcerner.com/dstu2/{{tenantId}}**
 * The **{{baseUrl}}** will look like: **https://fhir-myrecord.sandboxcerner.com/dstu2/0b8a0111-e8e6-4c26-a91c-5069cbc6b1ca**
@@ -87,17 +87,17 @@ We'll now exchange the authorization code from the previous section, for a token
 * **Code**: 9e24c0a8-6876-4fbd-aab6-7c961442d8ae, or in your example, the **{{code}}** generated from the previous step
 * **State**: 2774c98a-6260-42d4-b915-019a2eb6d590, or in your example, the **{{state}}** you entered in the **Get Authorization Code** section
 
-2. We then hit the **Get Access Token** button, providing us with an Access Token, or {{token}}
+2. We then hit the **Get Access Token** button, providing us with an Access Token, or **{{token}}**
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-11%20at%201.45.02%20PM.png)
 
 This token will be used in Postman to call each respective consumer API, to retrieve data the consumer can access. 
 
-3. Most importantly, identify the person ID, or {{personId}}, you'll need to use when testing in Postman, as this will be the primary key used across each API call. 
+3. Most importantly, identify the person ID, or **{{personId}}**, you'll need to use when testing in Postman, as this will be the primary key used across each API call. 
 
 ![](https://github.com/adamacrown/SoarianAPICalls/blob/master/Screen%20Shot%202019-10-11%20at%201.56.32%20PM.png)
 
-In this example, **{{personId}}** is **4342008** - this will be different based on the EMR system you're testing with. If you're testing with Soarian, you might expect to see the following format
+In this example, **{{personId}}** is **4342008** - this will be different based on the EMR system you're testing with. If you're testing with Soarian, you might expect to see the following format:
 
 * OID|#|PersonID, or 1.3.6.1.4.1.37998.99.1.1.3.2.1|0|123456
 
