@@ -101,6 +101,10 @@ In this example, **{{personId}}** is **4342008** - this will be different based 
 
 * OID|#|PersonID, or 1.3.6.1.4.1.37998.99.1.1.3.2.1|0|123456
 
+# Postman
+
+*Download this Postman Collection*: https://www.getpostman.com/collections/ddc85cea6e0c3521cee6
+
 # References
 * [0] https://www.getpostman.com/
 * [1] http://fhir.cerner.com/authorization/#requesting-authorization-on-behalf-of-a-user
